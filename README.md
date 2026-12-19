@@ -108,7 +108,6 @@ This is a **Dynamic Platform Plugin**. Add it under the `platforms` array with a
 | `enableTemperature` | boolean | No | Expose Temperature Sensor service (default `true`) |
 | `enableHumidity` | boolean | No | Expose Humidity Sensor service (default `true`) |
 | `enableChildLockControl` | boolean | No | Expose Child Lock switch service (default `false`) |
-
 | `filterChangeThreshold` | integer | No | Filter warning threshold in percent, warning is raised when `filter1_life` is at or below threshold (default `10`) |
 | `exposeFilterReplaceAlertSensor` | boolean | No | Adds optional HomeKit `Filter Replace Alert` contact sensor workaround for Home app visibility (default `false`) |
 | `connectTimeoutMs` | integer | No | MIIO handshake timeout in milliseconds (default `15000`) |
@@ -245,6 +244,21 @@ Because MIIO uses local UDP (54321) without TLS, treat purifier traffic as trust
 3. Block WAN egress from IoT VLAN when possible.
 4. Keep `maskDeviceAddressInLogs` enabled (the default) when log forwarding goes to a shared SIEM or external support channels.
 
+### Protocol cryptography
+
+The miIO/MIOT LAN protocol is defined by the purifier firmware. These purifiers offer no other local control interface (the alternative is Xiaomi's cloud, which this plugin does not use), so the plugin implements the protocol exactly as the devices require and cannot choose stronger algorithms. Its known weaknesses:
+
+- Payloads are encrypted with AES-128-CBC. The key is MD5(token) and the IV is MD5(key + token), so every message to a given device uses the same IV.
+- Integrity relies on an MD5 checksum over the packet header, the token and the encrypted payload. MD5 is broken for collision resistance, and this construction is not a modern MAC.
+- There is no forward secrecy: anyone who obtains the 128-bit device token can decrypt recorded traffic and control the purifier.
+- The handshake that opens a session is not authenticated.
+
+Mitigations:
+
+- Treat the token as a secret. Do not post it in issues or logs (the plugin never logs it), and protect `config.json` like any other credential.
+- Segment the network as described above, so that only the Homebridge host can reach the purifier on UDP 54321.
+- The plugin verifies every reply before using it (see below), which limits what an attacker without the token can do.
+
 ### Device response integrity
 
 Responses from the device are authenticated defensively before they are trusted:
@@ -351,6 +365,14 @@ Some properties are model/firmware-specific. The transport supports both legacy 
 - **Night mode on legacy miIO** is called `silent`; see [Mode switch (AUTO/NIGHT)](#mode-switch-autonight).
 - **Rotation Speed on legacy miIO** is written as favorite mode + favorite level; see [Rotation Speed and fan mode](#rotation-speed-and-fan-mode).
 - **Status reads on legacy miIO** are split into `get_prop` requests of at most 15 property names, the same split python-miio uses for these purifiers because, as it notes, a request is limited to 16 properties. Each poll reads 18 names. The 2H from [#298](https://github.com/takenek/homebridge-xiaomi-air-purifier-modern/issues/298) answered them in a single request, so the split is a precaution for firmware that enforces the limit.
+
+---
+
+## Feedback & contributing
+
+- Bug reports and feature requests: [GitHub Issues](https://github.com/takenek/homebridge-xiaomi-air-purifier-modern/issues) (please use the issue forms).
+- Security vulnerabilities: report them privately, see [SECURITY.md](./SECURITY.md).
+- Code and documentation changes: pull requests are welcome, see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ---
 

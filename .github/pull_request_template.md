@@ -6,4 +6,5 @@
 - [ ] `npm run typecheck`
 - [ ] `npm run typecheck:test`
 - [ ] `npm test`
-- [ ] CHANGELOG updated (if user-facing)
+- [ ] Tests added or updated
+- [ ] User-visible changes described in a Conventional Commit message (`feat:` / `fix:`)
