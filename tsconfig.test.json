@@ -3,7 +3,12 @@
   "compilerOptions": {
     "rootDir": ".",
     "declaration": false,
-    "noEmit": true
+    "noEmit": true,
+    // Test files are CommonJS like src/, and fast-check 5 ships ESM only.
+    // Under "node16" tsc rejects that import (TS1479); "node20" models Node's
+    // require(esm), which every supported runtime (>= 22.12) has. Typecheck
+    // only: vitest loads the tests itself, and the build keeps tsconfig.json.
+    "module": "node20"
   },
   "include": ["src", "test"]
 }
