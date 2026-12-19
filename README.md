@@ -4,7 +4,7 @@
 [![npm](https://img.shields.io/npm/v/homebridge-xiaomi-air-purifier-modern)](https://www.npmjs.com/package/homebridge-xiaomi-air-purifier-modern)
 [![Homebridge](https://img.shields.io/badge/Homebridge-2.0.2%2B-blueviolet)](https://homebridge.io)
 [![Node](https://img.shields.io/badge/Node.js-22.12%2B%20%7C%2024.x%20%7C%2026.x-green)](https://nodejs.org)
-[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18384/badge)](https://www.bestpractices.dev/projects/18384)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/takenek/homebridge-xiaomi-air-purifier-modern/badge)](https://scorecard.dev/viewer/?uri=github.com/takenek/homebridge-xiaomi-air-purifier-modern)
 
 Modern, production-quality Homebridge plugin for **Xiaomi Mi Air Purifier** (2H / 2S / 3 / 3H / 4 / Pro).
 
