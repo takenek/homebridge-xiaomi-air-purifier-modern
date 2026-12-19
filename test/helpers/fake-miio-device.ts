@@ -22,8 +22,7 @@ export interface MiioRequest {
 }
 
 export type MiioReply =
-  | { result: unknown }
-  | { error: { code: number; message: string } };
+  { result: unknown } | { error: { code: number; message: string } };
 
 // Wire-level stand-in for a miIO purifier, plugged in as the transport's UDP
 // socket: it answers the handshake, drops command frames whose device id or
