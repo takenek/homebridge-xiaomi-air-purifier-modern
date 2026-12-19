@@ -20,5 +20,5 @@ npm run build
 
 ## PR process
 1. Open PR with clear summary and test evidence.
-2. Ensure CI is green for lint, typecheck, test (coverage), build.
+2. Ensure CI is green for lint, typecheck (source and tests), test (coverage), build.
 3. Update CHANGELOG for user-visible changes.

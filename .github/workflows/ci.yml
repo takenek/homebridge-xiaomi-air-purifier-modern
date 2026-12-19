@@ -42,6 +42,7 @@ jobs:
       - run: npm install --no-save homebridge@${{ matrix.homebridge }}
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run typecheck:test
       - run: npm test
       - name: Upload coverage
         if: always() && matrix.lane == 'full'
