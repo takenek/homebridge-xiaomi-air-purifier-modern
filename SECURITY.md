@@ -22,6 +22,10 @@ Include:
 - potential impact,
 - proposed remediation (if available).
 
+## Protocol security notes
+
+The purifiers' miIO/MIOT protocol has cryptographic limits that the plugin cannot change (MD5, AES-128-CBC with a fixed IV, no forward secrecy). They and the recommended mitigations are described in the README under [Protocol cryptography](./README.md#protocol-cryptography).
+
 ## Response SLA
 
 | Severity | Initial triage | Mitigation/patch target |
