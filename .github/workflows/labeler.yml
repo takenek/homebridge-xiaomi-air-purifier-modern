@@ -1,15 +1,23 @@
 name: Label PRs
 
-# SECURITY GUARDRAIL (I-04): this workflow uses `pull_request_target`, which runs
-# with repository write scope and secrets in the context of the BASE repo. It is
-# safe ONLY because it never checks out or executes PR-authored code — it just
-# runs actions/labeler against changed file paths. DO NOT add `actions/checkout`
-# of the PR head, `npm ci`/build/test of PR code, or any step that executes
-# untrusted PR content here (classic Poisoned Pipeline Execution vector). If PR
-# code must run, move it to a `pull_request`-triggered workflow with least
-# privilege. Keep `permissions` minimal.
+# Trigger: `pull_request`, not `pull_request_target`. Since December 2026 GitHub
+# refuses `pull_request_target` on public repositories unless an Actions policy
+# allows it, so every run of this workflow ended in startup_failure (last
+# success 2026-11-27). Labeling needs nothing that only `pull_request_target`
+# gave: the token below can add labels on its own repository's PRs.
+#
+# SECURITY GUARDRAIL (I-04): `pull_request` runs this file, and labeler reads
+# .github/labeler.yml, from the PR's merge commit, with the scopes declared
+# here. Branches of this repository (the maintainer's and Dependabot's; the
+# `permissions` key lifts Dependabot's default read-only token) get
+# `contents: read` for the config fetch and `pull-requests: write` for the
+# labels, nothing more. Fork PRs always get a read-only token, so the job skips
+# them instead of failing; label those by hand. Keep it that way: no
+# `actions/checkout`, no `npm ci`/build/test of PR code, no secrets beyond
+# GITHUB_TOKEN, and `permissions` kept minimal. If PR code ever has to run, do
+# it in ci.yml. Create a label in the repo before adding it to labeler.yml.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:
@@ -18,6 +26,9 @@ permissions:
 
 jobs:
   label:
+    # A fork PR's token is read-only under `pull_request`, so adding labels
+    # would fail with "Resource not accessible by integration". Skip it.
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13 # v7.0.0
