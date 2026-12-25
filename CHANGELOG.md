@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file. Version headers and the per-commit bullets below are generated automatically by [semantic-release](https://semantic-release.gitbook.io/) from [Conventional Commits](https://www.conventionalcommits.org/) on every merge to `main`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.5](https://github.com/takenek/homebridge-xiaomi-air-purifier-modern/compare/v1.1.4...v1.1.5) (2026-12-25)
+
+
+### Bug Fixes
+
+* show the plugin author in Homebridge and in the source files ([6aa166e](https://github.com/takenek/homebridge-xiaomi-air-purifier-modern/commit/6aa166eff4bb9e5681e2d5a00aca93e1c80c82b1))
+
 ## [1.1.4](https://github.com/takenek/homebridge-xiaomi-air-purifier-modern/compare/v1.1.3...v1.1.4) (2026-11-04)
 
 
