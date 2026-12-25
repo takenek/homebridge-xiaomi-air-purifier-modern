@@ -52,6 +52,7 @@ This plugin is intended for users on Homebridge 2.x with the newer hardware (mod
 - Homebridge **2.0.2** or newer (Homebridge 1.x is no longer supported)
 - Node.js **22.12.0** or newer on the 22.x line, **24.x** or **26.x** (Node 20 reached end-of-life and is no longer supported)
   - on **Node 26** you need Homebridge **2.3.0** or newer — that is the first Homebridge release that itself runs on Node 26
+  - Homebridge **2.6.0** itself needs Node **22.20.0** or newer on the 22.x line (or 24.x / 26.x) — on Node 22.12 – 22.19, upgrade Node.js before updating Homebridge
 - npm **>=10.0.0**
 - Xiaomi Mi Air Purifier on the same LAN (UDP 54321)
 - Device token (32-char hex)
@@ -288,7 +289,7 @@ These checks reduce the risk of response spoofing/replay on an untrusted LAN, bu
 - Node.js **26.x** (LTS since October 2026) is supported from plugin **v1.1.4** (with Homebridge **2.3.0+**). On Node 26, plugin **v1.0.9 – v1.1.3** make Homebridge log the warning *"requires a Node.js version of ^22.12.0 || ^24.0.0 which does not satisfy the current Node.js version"* (older releases print the same warning with their own range). Homebridge still loads the plugin, but those releases were never tested on Node 26 — update the plugin to clear the warning.
 - Homebridge **1.x** support has been dropped — users on Homebridge 1.x must **stay on plugin v1.0.2** or upgrade Homebridge to 2.x.
 - Node.js **20.x** support has been dropped (end-of-life) — users on Node 20 must **stay on plugin v1.0.2** or upgrade Node.js to 22.12+ / 24.x / 26.x.
-- Node.js **22.0.x – 22.11.x** are no longer supported — the minimum on the 22.x line is now **22.12.0** (the dev toolchain requires it, and it is the range Homebridge 2.x asks plugin authors to declare). Users on an earlier 22.x release must **stay on plugin v1.0.8** or upgrade Node.js to 22.12+ / 24.x / 26.x.
+- Node.js **22.0.x – 22.11.x** are no longer supported — the minimum on the 22.x line is now **22.12.0** (it is the range Homebridge 2.x asks plugin authors to declare). Users on an earlier 22.x release must **stay on plugin v1.0.8** or upgrade Node.js to 22.12+ / 24.x / 26.x.
 - Deprecations are announced in `CHANGELOG.md` before removal in the next major version.
 - **Dynamic Platform Plugin** — supports multiple devices in a single plugin instance with automatic cached accessory management. See `config.schema.json` for the full schema.
 
@@ -378,6 +379,8 @@ Some properties are model/firmware-specific. The transport supports both legacy 
 ---
 
 ## Development
+
+Installing the development dependencies needs Node.js **22.20.0** or newer on the 22.x line, **24.x** or **26.x**, because they include Homebridge 2.6.0 and `.npmrc` sets `engine-strict=true`.
 
 ```bash
 export NODE_OPTIONS="--unhandled-rejections=strict --trace-warnings --trace-uncaught --throw-deprecation --pending-deprecation --trace-deprecation"
