@@ -1,0 +1,24 @@
+Homebridge Xiaomi Air Purifier Modern
+
+Copyright (c) 2026 TaKeN.PL Usługi Informatyczne Marek Królikowski
+Original author: Marek Królikowski (TaKeN)
+Original project: https://github.com/takenek/homebridge-xiaomi-air-purifier-modern
+
+TaKeN is the author's pseudonym. The business name above identifies Marek
+Królikowski trading as TaKeN.PL Usługi Informatyczne Marek Królikowski.
+It does not identify a separate corporate author.
+
+License
+-------
+
+This project is licensed under the MIT License. The complete license text is
+in LICENSE and is the only text that sets the license terms; this file adds
+no conditions to it. As LICENSE requires, keep its copyright notice and
+permission notice in all copies or substantial portions of the software.
+
+Third-party rights and project identity
+--------------------------------------
+
+This is an independent project. It is not affiliated with or endorsed by
+Xiaomi or Homebridge. Their names are used only to identify the devices and
+the software this plugin works with.

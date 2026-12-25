@@ -1,4 +1,12 @@
 /**
+ * Copyright (c) 2026 TaKeN.PL Usługi Informatyczne Marek Królikowski
+ * Original author: Marek Królikowski (TaKeN)
+ * Original project: https://github.com/takenek/homebridge-xiaomi-air-purifier-modern
+ * SPDX-License-Identifier: MIT
+ * See LICENSE and COPYRIGHT for the license and attribution notices.
+ */
+
+/**
  * Minimal logger surface used throughout the plugin. It mirrors the subset
  * of Homebridge's `Logging` interface that the plugin actually calls, while
  * staying decoupled from Homebridge types so the core (`src/core`) layers can

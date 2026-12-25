@@ -10,6 +10,9 @@ Modern, production-quality Homebridge plugin for **Xiaomi Mi Air Purifier** (2H 
 
 Built from scratch in TypeScript on top of Node.js built-ins (no native dependencies, no external HTTP traffic), targeting Homebridge 2.x and current LTS Node.js (22.x / 24.x / 26.x).
 
+Created and maintained by **[Marek Królikowski (TaKeN)](https://github.com/takenek)**,
+operating as **TaKeN.PL Usługi Informatyczne Marek Królikowski**.
+
 ---
 
 ## Features
@@ -409,6 +412,18 @@ This codebase was created entirely with the help of AI.
 
 ---
 
+## Author
+
+**Homebridge Xiaomi Air Purifier Modern** was created and is maintained by **[Marek Królikowski (TaKeN)](https://github.com/takenek)**.
+
+Business name: **TaKeN.PL Usługi Informatyczne Marek Królikowski**.
+
+Copyright (c) 2026 TaKeN.PL Usługi Informatyczne Marek Królikowski.
+
+Project repository: [github.com/takenek/homebridge-xiaomi-air-purifier-modern](https://github.com/takenek/homebridge-xiaomi-air-purifier-modern)
+
+---
+
 ## License
 
-MIT
+MIT, see [LICENSE](./LICENSE). See [COPYRIGHT](./COPYRIGHT) for the copyright holder and author attribution.

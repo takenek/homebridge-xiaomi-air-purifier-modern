@@ -41,6 +41,7 @@
     "README.md",
     "CHANGELOG.md",
     "LICENSE",
+    "COPYRIGHT",
     "SECURITY.md",
     "CODE_OF_CONDUCT.md"
   ],
@@ -69,7 +70,7 @@
     "vitest": "^5.0.0"
   },
   "author": {
-    "name": "TaKeN",
+    "name": "TaKeN.PL Usługi Informatyczne Marek Królikowski",
     "url": "https://github.com/takenek"
   },
   "displayName": "Xiaomi Mi Air Purifier Modern",

@@ -1,5 +1,9 @@
 # Security Policy
 
+Maintainer: **[Marek Królikowski (TaKeN)](https://github.com/takenek)**.
+
+Business name: **TaKeN.PL Usługi Informatyczne Marek Królikowski**.
+
 ## Supported Versions
 
 | Version | Supported | Runtime requirements |

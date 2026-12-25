@@ -1,3 +1,11 @@
+/**
+ * Copyright (c) 2026 TaKeN.PL Usługi Informatyczne Marek Królikowski
+ * Original author: Marek Królikowski (TaKeN)
+ * Original project: https://github.com/takenek/homebridge-xiaomi-air-purifier-modern
+ * SPDX-License-Identifier: MIT
+ * See LICENSE and COPYRIGHT for the license and attribution notices.
+ */
+
 import { isIP } from "node:net";
 import type {
   API,
@@ -15,6 +23,8 @@ import type { AirPurifierModel } from "./core/types";
 
 export const PLATFORM_NAME = "XiaomiMiAirPurifier";
 export const PLUGIN_NAME = "homebridge-xiaomi-air-purifier-modern";
+export const AUTHOR_NOTICE =
+  "Created and maintained by Marek Królikowski (TaKeN) - https://github.com/takenek/homebridge-xiaomi-air-purifier-modern";
 
 const SUPPORTED_MODELS: readonly AirPurifierModel[] = [
   "zhimi.airpurifier.2h",
@@ -208,6 +218,8 @@ export class XiaomiAirPurifierPlatform implements DynamicPlatformPlugin {
     private readonly api: API,
   ) {
     this.devices = Array.isArray(config.devices) ? config.devices : [];
+
+    this.log.info(AUTHOR_NOTICE);
 
     this.log.debug(
       "Platform initialized with %d device(s).",

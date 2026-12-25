@@ -3,6 +3,7 @@
   "pluginType": "platform",
   "singular": true,
   "strictValidation": true,
+  "footerDisplay": "Created and maintained by **[Marek Królikowski (TaKeN)](https://github.com/takenek)**, operating as **TaKeN.PL Usługi Informatyczne Marek Królikowski**. Documentation and support: [GitHub](https://github.com/takenek/homebridge-xiaomi-air-purifier-modern).",
   "schema": {
     "type": "object",
     "properties": {

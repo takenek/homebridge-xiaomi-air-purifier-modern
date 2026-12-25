@@ -1,3 +1,11 @@
+/**
+ * Copyright (c) 2026 TaKeN.PL Usługi Informatyczne Marek Królikowski
+ * Original author: Marek Królikowski (TaKeN)
+ * Original project: https://github.com/takenek/homebridge-xiaomi-air-purifier-modern
+ * SPDX-License-Identifier: MIT
+ * See LICENSE and COPYRIGHT for the license and attribution notices.
+ */
+
 export type AirPurifierModel =
   | "zhimi.airpurifier.2h"
   | "zhimi.airpurifier.2s"
